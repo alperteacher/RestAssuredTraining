@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="API TEST">
+    <test name="Test All gorest.in API">
+        <classes>
+            <class name="gorestin.POST_CreateAUser"></class>
+            <class name="gorestin.GET_GetUserWithID"></class>
+            <class name="gorestin.PATCH_EditUserData"></class>
+            <class name="gorestin.PUT_EditUserData"></class>
+            <class name="gorestin.DELETE_DeleteAUser"></class>
+            <class name="gorestin.GET_GetAllUsers"></class>
+        </classes>
+    </test>
+</suite>

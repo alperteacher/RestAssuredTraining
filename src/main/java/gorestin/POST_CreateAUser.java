@@ -1,9 +1,10 @@
-package ApiTests;
+package gorestin;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import org.testng.annotations.Test;
 
+import static gorestin.HelperFunctions.*;
 import static io.restassured.RestAssured.*;
 
 /*
@@ -16,7 +17,6 @@ public class POST_CreateAUser {
 
     @Test
     public void test1(){
-        System.out.println("Test başladı");
         // Rest Assured Anatomisi
 
         // Base URL ana url dir, isteklerin en ön ekidir.
@@ -26,14 +26,14 @@ public class POST_CreateAUser {
         String json =
                 """
                         {
-                            "name": "Tester One",
-                            "email": "alpe324234t@gmail.com",
+                            "name": "%s",
+                            "email": "%s",
                             "gender": "female",
                             "status": "active"
                         }
-                """;
+                """.formatted(getFakeName(), getFakeEmail());
 
-        given().
+        int id = given().
                 body(json).
                 header("Authorization", "Bearer demo-token")
                 .contentType(ContentType.JSON).    // -> 1) Hazırlık Adımı (gönderliecek body verisi ve kimlik bilgisi burada tanımlanır)
@@ -41,9 +41,11 @@ public class POST_CreateAUser {
                 post("/users").                                                                   // -> 2) İstek gönder (post isteği) (METHOT + ENDPOINT burada tanımlanır)
         then().
                 log().body().
-                statusCode(201);                                                                  // -> 3) assertion yap, veri kontrol et (statü kodu doğru mu)
+                statusCode(201).
+                extract().path("id");                                                                  // -> 3) assertion yap, veri kontrol et (statü kodu doğru mu)
 
-        System.out.println("Test bitti");
+
+        API_CONFIG.user_id = id;
     }
 
     /*

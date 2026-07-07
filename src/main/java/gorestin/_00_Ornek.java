@@ -1,5 +1,4 @@
-package ApiTests;
-
+package gorestin;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import org.testng.annotations.Test;
@@ -7,9 +6,7 @@ import org.testng.annotations.Test;
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.*;
 
-
-public class PATCH_EditUserData {
-
+public class _00_Ornek {
 
     @Test
     public void test1(){
@@ -17,9 +14,6 @@ public class PATCH_EditUserData {
 
         String json =
                 """
-                    {
-                        "email": "testertwo@gmail.com"
-                    }
                 """;
 
         given().
@@ -27,8 +21,9 @@ public class PATCH_EditUserData {
                 header("Authorization", "Bearer demo-token")
                 .contentType(ContentType.JSON).
         when().
-                patch("/users/1026").
+                post("/").
         then().
                 log().body();
     }
+
 }

@@ -1,4 +1,4 @@
-package ApiTests;
+package gorestin;
 
 import io.restassured.RestAssured;
 import org.testng.annotations.Test;
@@ -9,8 +9,6 @@ public class GET_GetAllUsers {
 
     @Test
     public void test1(){
-        RestAssured.baseURI = "https://gorest.in/public/v2";
-
         given().
                 queryParam("per_page","100").
         when().
