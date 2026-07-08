@@ -20,7 +20,7 @@ public class POST_CreateAUser {
         // Rest Assured Anatomisi
 
         // Base URL ana url dir, isteklerin en ön ekidir.
-        RestAssured.baseURI = "https://gorest.in/public/v2";
+        RestAssured.baseURI = "https://www.gorest.in/public/v2";
 
         // Body kısmı, json olarak tanımlanır
         String json =

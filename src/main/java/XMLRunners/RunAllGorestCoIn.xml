@@ -5,6 +5,9 @@
     <test name="Test All gorest.co.in API">
         <classes>
             <class name="gorestcoin.USERS.GET_GetAllUsers"></class>
+            <class name="gorestcoin.USERS.POST_CreateAUser"></class>
+            <class name="gorestcoin.USERS.GET_GetUserWithID"></class>
+            <class name="gorestcoin.USERS.GET_GetUserWithField"></class>
         </classes>
     </test>
 </suite>

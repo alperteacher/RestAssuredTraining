@@ -1,36 +1,40 @@
 package gorestcoin.USERS;
 
-import gorestcoin.HelperFunctions;
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
-import org.testng.annotations.Test;
-
-import static gorestcoin.HelperFunctions.*;
+import static gorestcoin.User_CONFIG.*;
+import static gorestin.HelperFunctions.getFakeEmail;
+import static gorestin.HelperFunctions.getFakeName;
 import static io.restassured.RestAssured.given;
 
+import gorestcoin.UserResponse;
+
+import org.testng.annotations.Test;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 
 public class POST_CreateAUser {
 
     @Test
     public void apiTest(){
-        RestAssured.baseURI = "https://www.gorest.co.in/public/v2";
-        String bearerToken = "0b13c1e416b2b4c451089a35320a3c7edec52ad04f5098c40f31d38355c85905";
+        RestAssured.baseURI = "https://gorest.co.in/public/v2";
 
-        String json = """
-             {
-                  "name": "%s",
-                  "email": "%s",
-                  "gender": "female",
-                  "status": "active"
-        }""".formatted(getFakeName(), getFakeEmail());
+        String json =
+                """
+                        {
+                            "name": "%s",
+                            "email": "%s",
+                            "gender": "female",
+                            "status": "active"
+                        }
+                """.formatted(getFakeName(), getFakeEmail());
 
-        given().
-                auth().oauth2(bearerToken).
+        user = given().
+                auth().oauth2(token).
                 contentType(ContentType.JSON).
                 body(json).
         when().
                 post("/users").
         then().
-                log().body();
+                log().body().
+                extract().as(UserResponse.class);
     }
 }
